@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn one screenshot into a set of launch-ready PNGs. Your images stay in your browser.">
+  <title>Launch Screenshot Kit</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <p class="byline">Arora Builds</p>
+      <h1>Launch Screenshot Kit</h1>
+      <p class="intro">One screenshot, three sizes for launch day.</p>
+    </header>
+
+    <div class="workspace">
+      <section class="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Your screenshot</h2>
+        <div class="drop-zone" id="drop-zone">
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <button class="choose" type="button" id="choose">Choose image</button>
+        <p id="source-name">Or drop or paste an image here</p>
+        </div>
+        <p class="privacy">PNG, JPEG or WebP. Images stay in your browser.</p>
+
+        <fieldset>
+          <legend>Backdrop</legend>
+          <div class="swatches">
+            <label class="swatch lavender"><input type="radio" name="backdrop" value="lavender" checked><span>Lavender</span></label>
+            <label class="swatch tangerine"><input type="radio" name="backdrop" value="tangerine"><span>Tangerine</span></label>
+            <label class="swatch midnight"><input type="radio" name="backdrop" value="midnight"><span>Midnight</span></label>
+          </div>
+        </fieldset>
+
+        <button type="button" class="primary" id="download-pack">Download all as ZIP</button>
+        <button type="button" class="secondary" id="download-current">Download this PNG</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="proof" aria-labelledby="preview-title">
+        <div class="proof-header">
+          <h2 id="preview-title">Sample preview</h2>
+          <span class="dimensions" id="dimensions"></span>
+        </div>
+        <div class="stage">
+          <canvas id="preview" role="img" aria-label="Preview of the framed screenshot"></canvas>
+        </div>
+        <fieldset class="formats">
+          <legend class="visually-hidden">Preview size</legend>
+          <label><input type="radio" name="format" value="x" checked><span>X post</span></label>
+          <label><input type="radio" name="format" value="product-hunt"><span>Product Hunt</span></label>
+          <label><input type="radio" name="format" value="link-preview"><span>Link preview</span></label>
+        </fieldset>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
